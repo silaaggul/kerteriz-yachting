@@ -197,6 +197,3 @@ All yacht listings, daily charter rates, Marine Market products, SKU codes, and 
 
 ---
 
-## Repository
-
-- **GitHub:** [https://github.com/silaaggul/kerteriz-yachting](https://github.com/silaaggul/kerteriz-yachting)
