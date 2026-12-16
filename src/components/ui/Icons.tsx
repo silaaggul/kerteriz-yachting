@@ -134,3 +134,79 @@ export const CheckIcon: React.FC<IconProps> = ({ size = 15, className }) => (
     <path d="M4 10.5L8 14.5L16 6" stroke="currentColor" strokeWidth="1.4" />
   </svg>
 );
+
+export const SearchIcon: React.FC<IconProps> = ({ size = 16, className }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 20 20"
+    fill="none"
+    className={className}
+    aria-hidden="true"
+  >
+    <circle cx="9" cy="9" r="5.75" stroke="currentColor" strokeWidth="1.35" />
+    <path d="M13.5 13.5L17 17" stroke="currentColor" strokeWidth="1.35" strokeLinecap="square" />
+  </svg>
+);
+
+export const ShoppingBagIcon: React.FC<IconProps> = ({ size = 16, className }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 20 20"
+    fill="none"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M4 6.5H16L15.2 17H4.8L4 6.5Z" stroke="currentColor" strokeWidth="1.3" />
+    <path
+      d="M7.25 6.5V5.25C7.25 3.73 8.48 2.5 10 2.5C11.52 2.5 12.75 3.73 12.75 5.25V6.5"
+      stroke="currentColor"
+      strokeWidth="1.3"
+    />
+  </svg>
+);
+
+export const ArrowLeftIcon: React.FC<IconProps> = ({ size = 15, className }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 20 20"
+    fill="none"
+    className={className}
+    aria-hidden="true"
+  >
+    <path
+      d="M16.5 10H3.5M3.5 10L8.75 4.75M3.5 10L8.75 15.25"
+      stroke="currentColor"
+      strokeWidth="1.35"
+      strokeLinecap="square"
+    />
+  </svg>
+);
+
+export const PlusIcon: React.FC<IconProps> = ({ size = 14, className }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M8 3V13M3 8H13" stroke="currentColor" strokeWidth="1.35" />
+  </svg>
+);
+
+export const MinusIcon: React.FC<IconProps> = ({ size = 14, className }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 16 16"
+    fill="none"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M3 8H13" stroke="currentColor" strokeWidth="1.35" />
+  </svg>
+);

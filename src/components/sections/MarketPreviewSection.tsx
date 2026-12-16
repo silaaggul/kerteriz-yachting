@@ -1,15 +1,18 @@
 import React from 'react';
 import { MARKET_PREVIEW_PRODUCTS } from '../../data/marketPreview';
-import { ModalTopic } from '../../types/yachting';
 import { ArrowRightIcon, ArrowUpRightIcon } from '../ui/Icons';
 import { SectionHeader } from '../ui/SectionHeader';
 import './MarketPreviewSection.css';
 
 interface MarketPreviewSectionProps {
-  onOpenModal: (topic: ModalTopic) => void;
+  onNavigateMarket: () => void;
+  onSelectProduct: (slug: string) => void;
 }
 
-export const MarketPreviewSection: React.FC<MarketPreviewSectionProps> = ({ onOpenModal }) => {
+export const MarketPreviewSection: React.FC<MarketPreviewSectionProps> = ({
+  onNavigateMarket,
+  onSelectProduct,
+}) => {
   return (
     <section id="market" className="market-section">
       <div className="container">
@@ -23,14 +26,17 @@ export const MarketPreviewSection: React.FC<MarketPreviewSectionProps> = ({ onOp
           }
           description="Açık deniz seyir güvenliğinden el işçiliği güverte aksesuarlarına kadar, Kaptan ve sörvey ekibimizin onayından geçmiş üst segment denizcilik donanımları."
           action={
-            <button
-              type="button"
+            <a
+              href="/market"
               className="btn btn--navy"
-              onClick={() => onOpenModal({ type: 'market' })}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateMarket();
+              }}
             >
               <span>Marketi Keşfet</span>
               <ArrowRightIcon size={14} />
-            </button>
+            </a>
           }
         />
 
@@ -39,16 +45,16 @@ export const MarketPreviewSection: React.FC<MarketPreviewSectionProps> = ({ onOp
             <article
               key={product.id}
               className="product-card reveal"
-              onClick={() => onOpenModal({ type: 'market', product })}
+              onClick={() => onSelectProduct(product.slug)}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  onOpenModal({ type: 'market', product });
+                  onSelectProduct(product.slug);
                 }
               }}
-              aria-label={`${product.name} ürün ön izlemesi`}
+              aria-label={`${product.name} ürün detay sayfasını aç`}
             >
               <div className="product-card__media">
                 <img
@@ -89,20 +95,23 @@ export const MarketPreviewSection: React.FC<MarketPreviewSectionProps> = ({ onOp
 
         <div className="market-banner reveal">
           <div className="market-banner__info">
-            <span className="market-banner__tag">MARMARİS SHOWROOM & DİJİTAL KATALOG</span>
+            <span className="market-banner__tag">MARMARİS SHOWROOM &amp; DİJİTAL KATALOG</span>
             <p className="market-banner__text">
-              Navigasyon enstrümanları, güverte donanımı, marin tekstil ve sertifikalı
+              Navigasyon enstrümanları, güverte donanımı, tekne bakım ürünleri ve sertifikalı
               güvenlik ekipmanlarından oluşan Kerteriz Marine Market koleksiyonunu keşfedin.
             </p>
           </div>
-          <button
-            type="button"
+          <a
+            href="/market"
             className="btn btn--outline-navy"
-            onClick={() => onOpenModal({ type: 'market' })}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateMarket();
+            }}
           >
             <span>Marketi Keşfet</span>
             <ArrowRightIcon size={14} />
-          </button>
+          </a>
         </div>
       </div>
     </section>

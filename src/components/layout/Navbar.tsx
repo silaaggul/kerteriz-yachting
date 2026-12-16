@@ -1,14 +1,24 @@
 import React, { useEffect, useState } from 'react';
+import { useCart } from '../../context/CartContext';
 import { BRAND_INFO, NAV_ITEMS } from '../../data/navigation';
 import { BrandLogo } from '../ui/BrandLogo';
-import { ArrowRightIcon, PhoneIcon } from '../ui/Icons';
+import { ArrowRightIcon, PhoneIcon, ShoppingBagIcon } from '../ui/Icons';
 import './Navbar.css';
 
 interface NavbarProps {
   activeSection: string;
+  currentView: 'home' | 'market' | 'product';
+  onNavigateHome: (sectionId?: string) => void;
+  onNavigateMarket: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  activeSection,
+  currentView,
+  onNavigateHome,
+  onNavigateMarket,
+}) => {
+  const { totalItems } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
@@ -44,19 +54,38 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
 
   const closeMobile = () => setIsMobileOpen(false);
 
+  const handleNavClick = (e: React.MouseEvent, itemId: string, href: string) => {
+    e.preventDefault();
+    closeMobile();
+
+    if (itemId === 'market') {
+      onNavigateMarket();
+      return;
+    }
+
+    const sectionId = href.replace('#', '');
+    onNavigateHome(sectionId);
+  };
+
+  const isSolidHeader = isScrolled || currentView !== 'home';
+
   return (
     <>
       <header
-        className={`site-header ${isScrolled ? 'site-header--scrolled' : ''} ${
+        className={`site-header ${isSolidHeader ? 'site-header--scrolled' : ''} ${
           isMobileOpen ? 'site-header--menu-open' : ''
         }`}
       >
         <div className="container site-header__inner">
           <a
-            href="#ana-sayfa"
+            href="/"
             className="site-header__brand"
             aria-label="Kerteriz Yachting Ana Sayfa"
-            onClick={closeMobile}
+            onClick={(e) => {
+              e.preventDefault();
+              closeMobile();
+              onNavigateHome('ana-sayfa');
+            }}
           >
             <BrandLogo tone="light" />
           </a>
@@ -65,12 +94,18 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
             <ul className="site-header__links">
               {NAV_ITEMS.map((item) => {
                 const sectionId = item.href.replace('#', '');
-                const isActive = activeSection === sectionId;
+                const isActive =
+                  currentView === 'home'
+                    ? activeSection === sectionId
+                    : item.id === 'market';
+                const targetHref = item.id === 'market' ? '/market' : `/${item.href}`;
+
                 return (
                   <li key={item.id}>
                     <a
-                      href={item.href}
+                      href={targetHref}
                       className={`site-header__link ${isActive ? 'is-active' : ''}`}
+                      onClick={(e) => handleNavClick(e, item.id, item.href)}
                     >
                       {item.label}
                     </a>
@@ -81,7 +116,28 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           </nav>
 
           <div className="site-header__actions">
-            <a href="#yat-kiralama" className="btn btn--gold-outline site-header__cta">
+            <button
+              type="button"
+              className="site-header__cart-indicator"
+              onClick={() => {
+                closeMobile();
+                onNavigateMarket();
+              }}
+              aria-label={`Marine Market — Sepette ${totalItems} ürün`}
+              title={`Sepette ${totalItems} ürün`}
+            >
+              <ShoppingBagIcon size={16} />
+              <span className="site-header__cart-count">{totalItems}</span>
+            </button>
+
+            <a
+              href="/#yat-kiralama"
+              className="btn btn--gold-outline site-header__cta"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateHome('yat-kiralama');
+              }}
+            >
               <span>Yatlarımızı Keşfedin</span>
             </a>
 
@@ -115,26 +171,33 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
 
           <nav className="mobile-drawer__nav" aria-label="Mobil Navigasyon">
             <ul className="mobile-drawer__list">
-              {NAV_ITEMS.map((item, idx) => (
-                <li key={item.id} className="mobile-drawer__item">
-                  <a
-                    href={item.href}
-                    className="mobile-drawer__link"
-                    onClick={closeMobile}
-                  >
-                    <span className="mobile-drawer__index">0{idx + 1}</span>
-                    <span className="mobile-drawer__label serif-title">{item.label}</span>
-                  </a>
-                </li>
-              ))}
+              {NAV_ITEMS.map((item, idx) => {
+                const targetHref = item.id === 'market' ? '/market' : `/${item.href}`;
+                return (
+                  <li key={item.id} className="mobile-drawer__item">
+                    <a
+                      href={targetHref}
+                      className="mobile-drawer__link"
+                      onClick={(e) => handleNavClick(e, item.id, item.href)}
+                    >
+                      <span className="mobile-drawer__index">0{idx + 1}</span>
+                      <span className="mobile-drawer__label serif-title">{item.label}</span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
           <div className="mobile-drawer__footer">
             <a
-              href="#yat-kiralama"
+              href="/#yat-kiralama"
               className="btn btn--primary-light mobile-drawer__cta"
-              onClick={closeMobile}
+              onClick={(e) => {
+                e.preventDefault();
+                closeMobile();
+                onNavigateHome('yat-kiralama');
+              }}
             >
               <span>Yatlarımızı Keşfedin</span>
               <ArrowRightIcon />
