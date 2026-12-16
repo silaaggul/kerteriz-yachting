@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Kerteriz Marine Market ürün detayları, teknik özellikleri, stok durumu ve sepete ekleme."
+    />
+    <meta name="theme-color" content="#07111E" />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/market.css" />
+    <link rel="stylesheet" href="css/product.css" />
+    <title>Ürün Detayı | KERTERİZ YACHTING Marine Market</title>
+  </head>
+  <body data-page="product">
+    <div id="site-header-mount"></div>
+
+    <main class="product-detail-page">
+      <div class="product-detail-topbar">
+        <div class="container product-detail-topbar__inner">
+          <nav class="product-breadcrumb" aria-label="Sayfa konumu">
+            <a href="index.html">Ana Sayfa</a>
+            <span aria-hidden="true">/</span>
+            <a href="market.html">Marine Market</a>
+            <span aria-hidden="true">/</span>
+            <a id="bc-category" href="market.html">Kategori</a>
+            <span aria-hidden="true">/</span>
+            <span id="bc-product-name" class="is-current">Ürün</span>
+          </nav>
+
+          <a href="market.html" class="product-detail-back">
+            <span>← Markete Dön</span>
+          </a>
+        </div>
+      </div>
+
+      <section class="product-detail-main">
+        <div class="container">
+          <div class="product-detail-grid">
+            <div class="product-detail-media">
+              <div class="product-detail-media__frame">
+                <img id="detail-image" src="img/product-compass.jpg" alt="" class="product-detail-media__img" />
+                <span id="detail-category-badge" class="product-detail-media__badge"></span>
+              </div>
+
+              <div class="product-detail-assurance">
+                <div>
+                  <strong>Marmaris Teknik &amp; Tedarik Güvencesi</strong>
+                  <p>
+                    Marmaris marina içi aynı gün elden teslimat veya sigortalı denizcilik kargosu.
+                    Toplu tekne donanımı için
+                    <a id="detail-whatsapp-ask" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">
+                      WhatsApp üzerinden danışabilirsiniz
+                    </a>.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-detail-info">
+              <div class="product-detail-info__meta">
+                <span id="detail-code" class="product-detail-info__code"></span>
+                <span class="product-detail-info__sep"></span>
+                <span id="detail-stock" class="stock-pill"></span>
+              </div>
+
+              <h1 id="detail-title" class="product-detail-info__title serif-title"></h1>
+              <p id="detail-short" class="product-detail-info__short"></p>
+
+              <div class="product-detail-price-box">
+                <div>
+                  <span class="product-detail-price-box__label">Örnek Satış Fiyatı</span>
+                  <strong id="detail-price" class="product-detail-price-box__value serif-title"></strong>
+                </div>
+                <span class="product-detail-price-box__vat">KDV Dahil · Örnek Liste</span>
+              </div>
+
+              <p id="detail-desc" class="product-detail-info__desc"></p>
+
+              <div class="product-purchase-bar">
+                <div class="qty-stepper" aria-label="Ürün adedi seçimi">
+                  <button
+                    type="button"
+                    id="detail-qty-dec"
+                    class="qty-stepper__btn"
+                    aria-label="Adedi azalt"
+                  >
+                    −
+                  </button>
+                  <span id="detail-qty-value" class="qty-stepper__value" aria-live="polite">1</span>
+                  <button
+                    type="button"
+                    id="detail-qty-inc"
+                    class="qty-stepper__btn"
+                    aria-label="Adedi artır"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <button type="button" id="detail-add-cart" class="btn btn--navy product-purchase-bar__add">
+                  <span>Sepete Ekle</span>
+                </button>
+              </div>
+
+              <p id="detail-in-cart-note" class="product-in-cart-note" hidden></p>
+
+              <div class="product-detail-block">
+                <h2 class="product-detail-block__title">Öne Çıkan Özellikler</h2>
+                <ul id="detail-features" class="product-features-list"></ul>
+              </div>
+
+              <div class="product-detail-block">
+                <h2 class="product-detail-block__title">Teknik Özellikler</h2>
+                <dl id="detail-specs" class="product-specs-table"></dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="related-products" aria-labelledby="related-heading">
+        <div class="container">
+          <div class="related-products__header">
+            <div>
+              <span class="eyebrow">
+                <span class="eyebrow__rule"></span>
+                TAMAMLAYICI SEÇKİ
+              </span>
+              <h2 id="related-heading" class="related-products__title serif-title">
+                İlgili Denizcilik Ürünleri
+              </h2>
+            </div>
+            <a href="market.html" class="editorial-link">
+              <span>Tüm Kataloğu Görüntüle</span>
+            </a>
+          </div>
+
+          <div id="related-products-grid" class="related-products__grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/product.js"></script>
+  </body>
+</html>

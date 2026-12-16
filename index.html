@@ -8,17 +8,553 @@
       content="Kerteriz Yachting — Marmaris merkezli lüks yat kiralama, profesyonel yat bakım ve onarım, denizcilik danışmanlığı ve seçkin yat ekipmanları."
     />
     <meta name="theme-color" content="#07111E" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <title>KERTERİZ YACHTING | Marmaris — Lüks Yatçılık & Denizcilik</title>
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <title>KERTERİZ YACHTING | Marmaris — Lüks Yatçılık &amp; Marine Market</title>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body data-page="home">
+    <div id="site-header-mount"></div>
+
+    <main>
+      <!-- HERO -->
+      <section id="ana-sayfa" class="hero" aria-label="Kerteriz Yachting Karşılama">
+        <div class="hero__media">
+          <img
+            src="img/hero-yacht.jpg"
+            alt="Marmaris turkuaz koylarında demirli Kerteriz Yachting lüks yatı"
+            class="hero__image"
+          />
+          <div class="hero__overlay"></div>
+        </div>
+
+        <div class="container hero__container">
+          <div class="hero__content">
+            <div class="hero__bearing">
+              <span>36°51'12"K · 28°16'24"D</span>
+              <span class="hero__bearing-sep"></span>
+              <span>MARMARİS · AKDENİZ</span>
+            </div>
+
+            <h1 class="hero__title serif-title">Akdeniz'in Özgürlüğünü Keşfedin.</h1>
+
+            <p class="hero__subtitle">
+              Kerteriz Yachting ile denizde ayrıcalıklı bir deneyim, profesyonel hizmet ve kusursuz
+              bir yolculuk.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#yat-kiralama" class="btn btn--primary-light">
+                <span>Yatlarımızı Keşfedin</span>
+                <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M3.5 10H16.5M16.5 10L11.25 4.75M16.5 10L11.25 15.25"
+                    stroke="currentColor"
+                    stroke-width="1.35"
+                    stroke-linecap="square"
+                  />
+                </svg>
+              </a>
+              <a href="#hizmetlerimiz" class="btn btn--outline-light">
+                <span>Hizmetlerimizi İnceleyin</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__telemetry" aria-label="Denizcilik Özeti">
+            <div class="hero__telemetry-item">
+              <span class="hero__telemetry-label">ANA LİMAN</span>
+              <strong class="hero__telemetry-value">Marmaris, Muğla</strong>
+            </div>
+            <div class="hero__telemetry-item">
+              <span class="hero__telemetry-label">UZMANLIK ALANLARI</span>
+              <strong class="hero__telemetry-value">
+                Kiralama · Teknik Bakım · Danışmanlık · Market
+              </strong>
+            </div>
+            <div class="hero__telemetry-item">
+              <span class="hero__telemetry-label">SEYİR HAVZASI</span>
+              <strong class="hero__telemetry-value">
+                Bozburun · Hisarönü · Göcek · Ege Kıyıları
+              </strong>
+            </div>
+            <a href="#hakkimizda" class="hero__scroll" aria-label="Aşağı Kaydır">
+              <span class="hero__scroll-text">KEŞFET</span>
+              <span class="hero__scroll-line"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARKA TANITIMI -->
+      <section id="hakkimizda" class="brand-intro">
+        <div class="container">
+          <div class="brand-intro__grid">
+            <div class="brand-intro__visual reveal">
+              <div class="brand-intro__frame">
+                <img
+                  src="img/brand-heritage.jpg"
+                  alt="Kerteriz Yachting tik güverte detayları ve Marmaris körfezi manzarası"
+                  class="brand-intro__image"
+                  loading="lazy"
+                />
+              </div>
+              <div class="brand-intro__caption">
+                <span class="brand-intro__caption-code">BRG 214° SW — MARMARİS KÖRFEZİ</span>
+                <p class="brand-intro__caption-text serif-italic">
+                  “Denizde gerçek lüks, doğru kerterizi bilen güvenilir bir ekiple yola çıkmaktır.”
+                </p>
+              </div>
+            </div>
+
+            <div class="brand-intro__narrative reveal">
+              <span class="eyebrow">
+                <span class="eyebrow__rule"></span>
+                HAKKIMIZDA · MARMARİS MERKEZLİ DENİZCİLİK MİRASI
+              </span>
+
+              <h2 class="brand-intro__title serif-title">
+                Denizcilikte Doğru Kerteriz,
+                <span class="serif-italic">Kusursuz Bir Yolculuğun</span> Başlangıcıdır.
+              </h2>
+
+              <p class="brand-intro__lead">
+                Adını denizcilikte yön ve hedef tayininin en temel kavramı olan
+                <strong>kerterizden</strong> alan Kerteriz Yachting; Muğla, Marmaris merkezli
+                yapısıyla Akdeniz yatçılık kültürünü uluslararası mühendislik ve konukseverlik
+                standartlarıyla buluşturur.
+              </p>
+
+              <p class="brand-intro__body">
+                Mürettebatlı lüks yat kiralamadan tersane düzeyinde periyodik bakım ve onarıma,
+                bağımsız sörvey danışmanlığından seçkin yat ekipmanları tedarikine kadar her
+                alanda; güven, şeffaflık, teknik disiplin ve kişiye özel hizmet anlayışıyla yat
+                sahiplerinin ve misafirlerimizin yanındayız.
+              </p>
+
+              <div class="brand-intro__metrics">
+                <div class="brand-intro__metric">
+                  <span class="brand-intro__metric-value serif-title">15+</span>
+                  <strong class="brand-intro__metric-label">Yıllık Denizcilik Birikimi</strong>
+                  <p class="brand-intro__metric-detail">
+                    Doğu Akdeniz ve Ege sularında aktif kaptanlık ve teknik yönetim.
+                  </p>
+                </div>
+                <div class="brand-intro__metric">
+                  <span class="brand-intro__metric-value serif-title">360°</span>
+                  <strong class="brand-intro__metric-label">Bütüncül Yatçılık Evi</strong>
+                  <p class="brand-intro__metric-detail">
+                    Kiralama, tersane bakımı, sörvey danışmanlığı ve seçkin ekipman.
+                  </p>
+                </div>
+                <div class="brand-intro__metric">
+                  <span class="brand-intro__metric-value serif-title">%100</span>
+                  <strong class="brand-intro__metric-label">Sörvey &amp; Kondisyon Güvencesi</strong>
+                  <p class="brand-intro__metric-detail">
+                    Her seyir öncesi kayıtlı teknik kontrol ve uluslararası güvenlik standardı.
+                  </p>
+                </div>
+                <div class="brand-intro__metric">
+                  <span class="brand-intro__metric-value serif-title">7/24</span>
+                  <strong class="brand-intro__metric-label">Marmaris Operasyon &amp; Concierge</strong>
+                  <p class="brand-intro__metric-detail">
+                    Seyir süresince kesintisiz kıyı desteği ve kişiye özel rota esnekliği.
+                  </p>
+                </div>
+              </div>
+
+              <div class="brand-intro__cta-row">
+                <a href="#iletisim" class="editorial-link">
+                  <span>Özel Danışmanımızla Tanışın</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- YAT KİRALAMA FİLOSU -->
+      <section id="yat-kiralama" class="charter-section">
+        <div class="container">
+          <header class="section-header section-header--split reveal">
+            <div class="section-header__main">
+              <span class="eyebrow">
+                <span class="eyebrow__rule"></span>
+                SEÇKİN FİLO · YAT KİRALAMA
+              </span>
+              <h2 class="section-header__title serif-title">
+                Akdeniz Sularında <span class="serif-italic">Ayrıcalıklı Filomuz</span>
+              </h2>
+            </div>
+            <div class="section-header__aside">
+              <p class="section-header__desc">
+                Marmaris çıkışlı özel rotalar için titizlikle bakımı yapılan, deneyimli
+                mürettebatıyla üst düzey seyir konforu sunan seçkin yat koleksiyonumuz.
+              </p>
+              <div class="section-header__action">
+                <button type="button" class="editorial-link" data-open-quote data-quote-topic="Yat Kiralama">
+                  <span>Özel Filo Teklifi Alın</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <div id="charter-fleet-grid" class="charter-grid"></div>
+        </div>
+      </section>
+
+      <!-- HİZMETLERİMİZ -->
+      <section id="hizmetlerimiz" class="services-section">
+        <div class="container">
+          <header class="section-header section-header--split section-header--dark reveal">
+            <div class="section-header__main">
+              <span class="eyebrow eyebrow--on-dark">
+                <span class="eyebrow__rule"></span>
+                UZMANLIK ALANLARIMIZ · HİZMETLERİMİZ
+              </span>
+              <h2 class="section-header__title serif-title">
+                Denizde Kusursuzluğu Tanımlayan
+                <span class="serif-italic">Üç Temel Disiplin</span>
+              </h2>
+            </div>
+            <div class="section-header__aside">
+              <p class="section-header__desc">
+                Kerteriz Yachting; lüks yat kiralamadan tersane hassasiyetinde teknik bakıma ve
+                stratejik denizcilik danışmanlığına uzanan bütüncül bir uzmanlık sunar.
+              </p>
+            </div>
+          </header>
+
+          <div id="services-showcase-list" class="services-showcase"></div>
+        </div>
+      </section>
+
+      <!-- MARKET ÖN İZLEMESİ -->
+      <section id="market" class="market-section">
+        <div class="container">
+          <header class="section-header section-header--split reveal">
+            <div class="section-header__main">
+              <span class="eyebrow">
+                <span class="eyebrow__rule"></span>
+                KERTERİZ MARINE MARKET · ÖN İZLEME
+              </span>
+              <h2 class="section-header__title serif-title">
+                Seçkin Yat Ekipmanları ve <span class="serif-italic">Denizcilik Ürünleri</span>
+              </h2>
+            </div>
+            <div class="section-header__aside">
+              <p class="section-header__desc">
+                Emniyet, halat ve bağlama, yelken ekipmanları, bakım ve temizlik, elektronik ve
+                güverte kategorilerinde 27 seçkin denizcilik ürününü keşfedin.
+              </p>
+              <div class="section-header__action">
+                <a href="market.html" class="btn btn--navy">
+                  <span>Marketi Keşfet</span>
+                </a>
+              </div>
+            </div>
+          </header>
+
+          <div id="home-market-preview-grid" class="market-grid"></div>
+
+          <div class="market-banner reveal">
+            <div class="market-banner__info">
+              <span class="market-banner__tag">6 KATEGORİ · 27 PROFESYONEL DENİZCİLİK ÜRÜNÜ</span>
+              <p class="market-banner__text">
+                Tüm denizcilik ekipmanlarını kategorilere göre filtreleyin, arama yapın ve doğrudan
+                sepetinize ekleyin.
+              </p>
+            </div>
+            <a href="market.html" class="btn btn--outline-navy">
+              <span>Tüm Kataloğu İncele</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEDEN KERTERİZ YACHTING -->
+      <section class="why-section" aria-labelledby="why-heading">
+        <div class="container">
+          <header class="section-header section-header--split reveal">
+            <div class="section-header__main">
+              <span class="eyebrow">
+                <span class="eyebrow__rule"></span>
+                NEDEN KERTERİZ YACHTING?
+              </span>
+              <h2 id="why-heading" class="section-header__title serif-title">
+                Denizde Güven ve Prestijin <span class="serif-italic">Dört Temel Pusulası</span>
+              </h2>
+            </div>
+            <div class="section-header__aside">
+              <p class="section-header__desc">
+                Lüks yatçılıkta farkı yaratan unsur yalnızca teknenin ihtişamı değil; arkasındaki
+                yerel bilgi, teknik disiplin ve koşulsuz güven ilişkisiyle kurulan kusursuz
+                operasyondur.
+              </p>
+            </div>
+          </header>
+
+          <div class="why-grid">
+            <article class="why-card reveal">
+              <div class="why-card__top">
+                <span class="why-card__roman serif-title">I</span>
+                <span class="why-card__bearing">36°51′N</span>
+              </div>
+              <h3 class="why-card__title serif-title">Marmaris Merkezli Yerel Uzmanlık</h3>
+              <p class="why-card__desc">
+                Hisarönü’nden Göcek’e kadar her koyun rüzgâr rejimi, demir tutma yapısı ve sakin
+                saatlerini avucunun içi gibi bilen yerel kaptan ve teknik kadro.
+              </p>
+            </article>
+            <article class="why-card reveal">
+              <div class="why-card__top">
+                <span class="why-card__roman serif-title">II</span>
+                <span class="why-card__bearing">090°E</span>
+              </div>
+              <h3 class="why-card__title serif-title">Uluslararası Standartta Hizmet</h3>
+              <p class="why-card__desc">
+                Sörvey kontrollerinden seyir güvenliğine, servis protokollerinden teknik bakıma
+                kadar her aşamada kayıtlı, ölçülebilir ve denetlenebilir kalite.
+              </p>
+            </article>
+            <article class="why-card reveal">
+              <div class="why-card__top">
+                <span class="why-card__roman serif-title">III</span>
+                <span class="why-card__bearing">180°S</span>
+              </div>
+              <h3 class="why-card__title serif-title">Mutlak Güvenilirlik ve Şeffaflık</h3>
+              <p class="why-card__desc">
+                Gizli maliyet barındırmayan sözleşmeler, açık teknik raporlama ve yat sahiplerine
+                sezon boyu kesintisiz bilgi akışı sağlayan güven odaklı yaklaşım.
+              </p>
+            </article>
+            <article class="why-card reveal">
+              <div class="why-card__top">
+                <span class="why-card__roman serif-title">IV</span>
+                <span class="why-card__bearing">270°W</span>
+              </div>
+              <h3 class="why-card__title serif-title">Kişiye Özel Denizcilik Çözümleri</h3>
+              <p class="why-card__desc">
+                Hazır paketler yerine misafir profilinize, seyir temponuza ve teknenizin mühendislik
+                ihtiyaçlarına göre terzi işi kurgulanan butik hizmet.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARMARİS VE AKDENİZ -->
+      <section class="marmaris-section" aria-labelledby="marmaris-heading">
+        <div class="container">
+          <header class="section-header section-header--split reveal">
+            <div class="section-header__main">
+              <span class="eyebrow">
+                <span class="eyebrow__rule"></span>
+                DESTİNASYON · MARMARİS VE AKDENİZ
+              </span>
+              <h2 id="marmaris-heading" class="section-header__title serif-title">
+                Çam Kokulu Koyların Turkuazla Buluştuğu
+                <span class="serif-italic">Eşsiz Seyir Coğrafyası</span>
+              </h2>
+            </div>
+            <div class="section-header__aside">
+              <p class="section-header__desc">
+                Ege ile Akdeniz’in kucaklaştığı Marmaris; rüzgâra korunaklı derin koyları, antik
+                kıyı mirası ve yüzyıllık ahşap yatçılık geleneğiyle Doğu Akdeniz’in en prestijli
+                mavi yolculuk merkezidir.
+              </p>
+            </div>
+          </header>
+
+          <div class="marmaris-gallery">
+            <figure class="marmaris-gallery__primary reveal">
+              <div class="marmaris-gallery__img-wrap">
+                <img
+                  src="img/marmaris-cove.jpg"
+                  alt="Marmaris ve Bozburun yarımadasında çam ormanlarıyla çevrili turkuaz koy"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="marmaris-gallery__caption">
+                <span>36°41'N · 28°04'E</span>
+                <span>Marmaris – Bozburun Yarımadası Bakir Koyları</span>
+              </figcaption>
+            </figure>
+
+            <figure class="marmaris-gallery__secondary reveal">
+              <div class="marmaris-gallery__img-wrap">
+                <img
+                  src="img/marmaris-marina.jpg"
+                  alt="Gün batımında Marmaris koylarında klasik ahşap guletler"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="marmaris-gallery__caption">
+                <span>GÜN BATIMI · SELİMİYE &amp; HİSARÖNÜ</span>
+                <span>Alacakaranlıkta Ahşap Gulet ve Koy Dinginliği</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- İLETİŞİM -->
+      <section id="iletisim" class="contact-section">
+        <div class="container">
+          <div class="contact-wrapper">
+            <div class="contact-info reveal">
+              <div>
+                <span class="eyebrow eyebrow--on-dark">
+                  <span class="eyebrow__rule"></span>
+                  İLETİŞİM · ÖZEL CONCIERGE &amp; TEKNİK OFİS
+                </span>
+
+                <h2 class="contact-info__title serif-title">
+                  Denizdeki Yeni Rotanızı <span class="serif-italic">Birlikte Planlayalım.</span>
+                </h2>
+
+                <p class="contact-info__desc">
+                  Mürettebatlı yat kiralama rezervasyonları, sezon öncesi bakım ve refit planlaması,
+                  sörvey danışmanlığı veya yat ekipmanı talepleriniz için Marmaris merkez ofisimizle
+                  doğrudan iletişime geçebilirsiniz.
+                </p>
+
+                <div class="contact-info__details">
+                  <div class="contact-detail">
+                    <div>
+                      <span class="contact-detail__label">MARMARİS MERKEZ OFİS</span>
+                      <p class="contact-detail__value">
+                        Tepe Mah. Barbaros Cad. Yat Marina Bulvarı No: 42, 48700 Marmaris / Muğla
+                      </p>
+                      <span class="contact-detail__sub">Netsel &amp; Marmaris Yat Marina Bölgesi</span>
+                    </div>
+                  </div>
+                  <div class="contact-detail">
+                    <div>
+                      <span class="contact-detail__label">DOĞRUDAN HAT &amp; WHATSAPP</span>
+                      <p class="contact-detail__value">
+                        <a href="tel:+902524128490">+90 (252) 412 84 90</a> ·
+                        <a id="contact-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer">
+                          WhatsApp Mesaj Gönder
+                        </a>
+                      </p>
+                      <span class="contact-detail__sub">
+                        Her Gün · 08:30 – 21:00 (Sezon Boyu 7/24 Teknik Destek)
+                      </span>
+                    </div>
+                  </div>
+                  <div class="contact-detail">
+                    <div>
+                      <span class="contact-detail__label">E-POSTA &amp; DENİZ HABERLEŞME</span>
+                      <p class="contact-detail__value">
+                        <a href="mailto:concierge@kerterizyachting.com">
+                          concierge@kerterizyachting.com
+                        </a>
+                      </p>
+                      <span class="contact-detail__sub">VHF Kanal 72 · Kerteriz Ops</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-info__coords">
+                <span>36°51'12"K · 28°16'24"D · MARMARİS, MUĞLA</span>
+              </div>
+            </div>
+
+            <div class="contact-form-panel reveal">
+              <form id="home-contact-form" class="contact-form">
+                <div class="contact-form__head">
+                  <span class="contact-form__kicker">ÖZEL TALEP &amp; DANIŞMANLIK FORMU</span>
+                  <h3 class="contact-form__title serif-title">Size Özel Teklif ve Ön Görüşme</h3>
+                </div>
+
+                <div class="contact-form__row">
+                  <div class="form-field">
+                    <label for="contact-name">Adınız Soyadınız *</label>
+                    <input id="contact-name" type="text" required placeholder="Örn. Selim Karahan" />
+                  </div>
+                  <div class="form-field">
+                    <label for="contact-phone">Telefon Numaranız *</label>
+                    <input id="contact-phone" type="tel" required placeholder="+90 (5XX) XXX XX XX" />
+                  </div>
+                </div>
+
+                <div class="contact-form__row">
+                  <div class="form-field">
+                    <label for="contact-email">E-Posta Adresiniz *</label>
+                    <input id="contact-email" type="email" required placeholder="isim@ornek.com" />
+                  </div>
+                  <div class="form-field">
+                    <label for="contact-date">Planlanan Dönem / Tarih</label>
+                    <input id="contact-date" type="text" placeholder="Örn. Temmuz 2027 · 1 Hafta" />
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-service">İlgilendiğiniz Hizmet *</label>
+                  <select id="contact-service">
+                    <option value="Yat Kiralama">Yat Kiralama</option>
+                    <option value="Yat Bakım ve Onarım">Yat Bakım ve Onarım</option>
+                    <option value="Denizcilik Danışmanlığı">Denizcilik Danışmanlığı</option>
+                    <option value="Yat Ekipmanları & Market">Yat Ekipmanları &amp; Market</option>
+                    <option value="Genel İletişim & Özel Talep">Genel İletişim &amp; Özel Talep</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-message">Talebiniz ve Notlarınız *</label>
+                  <textarea
+                    id="contact-message"
+                    rows="4"
+                    required
+                    placeholder="Misafir sayısı, tercih ettiğiniz rota veya teknik hizmet detaylarını paylaşabilirsiniz..."
+                  ></textarea>
+                </div>
+
+                <div class="contact-form__footer">
+                  <p class="contact-form__privacy">
+                    Bilgileriniz yalnızca örnek iletişim ön izlemesi kapsamında işlenir.
+                  </p>
+                  <button type="submit" class="btn btn--navy contact-form__submit">
+                    <span>Talebi Gönderin</span>
+                  </button>
+                </div>
+              </form>
+
+              <div id="home-contact-success" class="contact-success" hidden role="status" aria-live="polite">
+                <span class="contact-success__eyebrow">TALEBİNİZ KAYDA ALINDI</span>
+                <h3 class="contact-success__title serif-title">
+                  Teşekkür Ederiz, <span id="contact-success-name"></span>.
+                </h3>
+                <p class="contact-success__text">
+                  <strong id="contact-success-service"></strong> konulu talebiniz tasarım ön
+                  izlemesi kapsamında oluşturuldu.
+                </p>
+                <button type="button" id="home-contact-reset" class="btn btn--outline-navy">
+                  <span>Yeni Bir Talep Oluştur</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/home.js"></script>
   </body>
 </html>

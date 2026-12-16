@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Kerteriz Marine Market — Emniyet, halat ve bağlama, yelken ekipmanları, bakım ve temizlik, elektronik ve güverte kategorilerinde 27 seçkin denizcilik ürünü."
+    />
+    <meta name="theme-color" content="#07111E" />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/market.css" />
+    <title>Marine Market | KERTERİZ YACHTING — Marmaris</title>
+  </head>
+  <body data-page="market">
+    <div id="site-header-mount"></div>
+
+    <main class="market-page">
+      <section class="market-hero">
+        <div class="container">
+          <nav class="market-breadcrumb" aria-label="Sayfa konumu">
+            <a href="index.html">Ana Sayfa</a>
+            <span aria-hidden="true">/</span>
+            <span class="is-current">Marine Market</span>
+          </nav>
+
+          <div class="market-hero__grid">
+            <div class="market-hero__copy">
+              <span class="eyebrow eyebrow--on-dark">
+                <span class="eyebrow__rule"></span>
+                KERTERİZ MARINE MARKET · 6 KATEGORİ · 27 ÜRÜN
+              </span>
+              <h1 class="market-hero__title serif-title">
+                Seçkin Yat Ekipmanları ve
+                <span class="serif-italic">Denizcilik Donanımları</span>
+              </h1>
+              <p class="market-hero__desc">
+                Emniyet, halat ve bağlama, yelken ekipmanları, bakım ve temizlik, elektronik ve
+                navigasyon ile güverte yaşam koleksiyonlarımızı Marmaris uzmanlığıyla keşfedin.
+              </p>
+            </div>
+
+            <aside class="market-hero__cart-panel" aria-label="Sepet özeti">
+              <div class="market-hero__cart-top">
+                <span class="market-hero__cart-label">SEPET DURUMU</span>
+                <span class="market-hero__cart-badge" id="market-cart-count">0 Ürün</span>
+              </div>
+              <div class="market-hero__cart-total serif-title" id="market-cart-subtotal">₺0</div>
+              <p class="market-hero__cart-note">
+                Seçtiğiniz denizcilik ürünleri tarayıcınızda güvenle saklanır. Sipariş özeti için
+                sepetinize geçebilirsiniz.
+              </p>
+              <a href="sepet.html" class="btn btn--gold-outline market-hero__cart-btn">
+                <span>Sepete Git</span>
+              </a>
+              <div class="market-hero__coords">
+                <span>36°51'12"K · 28°16'24"D · MARMARİS</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="market-catalog" aria-label="Ürün kataloğu ve filtreler">
+        <div class="container">
+          <div class="market-controls">
+            <div
+              id="market-category-tabs"
+              class="market-categories"
+              role="tablist"
+              aria-label="Ürün kategorileri"
+            ></div>
+
+            <div class="market-toolbar">
+              <div class="market-search">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  class="market-search__icon"
+                  aria-hidden="true"
+                >
+                  <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.35" />
+                  <path
+                    d="M13.5 13.5L17 17"
+                    stroke="currentColor"
+                    stroke-width="1.35"
+                    stroke-linecap="square"
+                  />
+                </svg>
+                <label for="market-search-input" class="sr-only">Ürün ara</label>
+                <input
+                  id="market-search-input"
+                  type="search"
+                  placeholder="Ürün adı, kategori veya ürün kodu ara..."
+                  class="market-search__input"
+                />
+                <button
+                  type="button"
+                  id="market-search-clear"
+                  class="market-search__clear"
+                  aria-label="Aramayı temizle"
+                  hidden
+                >
+                  ×
+                </button>
+              </div>
+
+              <div class="market-sort">
+                <label for="market-sort-select" class="market-sort__label">Sıralama</label>
+                <select id="market-sort-select" class="market-sort__select">
+                  <option value="featured">Öne Çıkanlar</option>
+                  <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+                  <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+                  <option value="name-asc">İsim: A – Z</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="market-results-bar">
+              <p class="market-results-bar__count" id="market-results-text"></p>
+              <button
+                type="button"
+                id="market-reset-filters"
+                class="market-results-bar__reset"
+                hidden
+              >
+                Filtreleri Temizle
+              </button>
+            </div>
+          </div>
+
+          <div id="market-catalog-grid" class="market-catalog__grid"></div>
+
+          <div id="market-empty-state" class="market-empty" hidden>
+            <span class="eyebrow">SONUÇ BULUNAMADI</span>
+            <h2 class="market-empty__title serif-title">
+              Aramanızla eşleşen bir denizcilik ürünü bulunamadı.
+            </h2>
+            <p class="market-empty__desc">
+              Farklı bir anahtar kelime deneyebilir veya tüm kategorileri görüntüleyerek koleksiyonu
+              incelemeye devam edebilirsiniz.
+            </p>
+            <button type="button" id="market-empty-reset" class="btn btn--navy">
+              <span>Tüm Ürünleri Göster</span>
+            </button>
+          </div>
+
+          <div class="market-footer-cta">
+            <div class="market-footer-cta__text">
+              <span class="eyebrow">ÖZEL FİLO TEDARİKİ &amp; KURUMSAL DESTEK</span>
+              <h2 class="market-footer-cta__title serif-title">
+                Tekneniz İçin Özel Donanım veya Toplu Teklif mi Arıyorsunuz?
+              </h2>
+              <p>
+                Marmaris merkezli teknik tedarik ekibimiz, yatınızın sınıfına ve bayrak
+                gereksinimlerine uygun özel ekipman listesini sizin için hazırlasın.
+              </p>
+            </div>
+            <div class="market-footer-cta__actions">
+              <button
+                type="button"
+                class="btn btn--navy"
+                data-open-quote
+                data-quote-topic="Marine Market Ekipman Teklifi"
+              >
+                <span>Özel Teklif Al</span>
+              </button>
+              <a href="index.html" class="editorial-link">
+                <span>Ana Sayfaya Dön</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/market.js"></script>
+  </body>
+</html>

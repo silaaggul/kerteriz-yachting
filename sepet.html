@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Kerteriz Marine Market alışveriş sepetiniz, sipariş özeti ve örnek teklif/sipariş onay ekranı."
+    />
+    <meta name="theme-color" content="#07111E" />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/cart.css" />
+    <title>Sepetim | KERTERİZ YACHTING Marine Market</title>
+  </head>
+  <body data-page="cart">
+    <div id="site-header-mount"></div>
+
+    <main class="cart-page">
+      <section class="cart-hero">
+        <div class="container">
+          <nav class="cart-breadcrumb" aria-label="Sayfa konumu">
+            <a href="index.html">Ana Sayfa</a>
+            <span aria-hidden="true">/</span>
+            <a href="market.html">Marine Market</a>
+            <span aria-hidden="true">/</span>
+            <span class="is-current">Sepet</span>
+          </nav>
+
+          <div class="cart-hero__row">
+            <div>
+              <span class="eyebrow eyebrow--on-dark">
+                <span class="eyebrow__rule"></span>
+                KERTERİZ MARINE MARKET · SEPET VE SİPARİŞ ÖZETİ
+              </span>
+              <h1 id="cart-hero-title" class="cart-hero__title serif-title">
+                Alışveriş <span class="serif-italic">Sepetiniz</span>
+              </h1>
+            </div>
+
+            <a href="market.html" class="cart-hero__back">
+              <span>← Alışverişe Devam Et</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cart-body">
+        <div class="container" id="cart-page-content"></div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/cart-page.js"></script>
+  </body>
+</html>
