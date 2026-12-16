@@ -13,6 +13,7 @@ import { YachtCharterSection } from './components/sections/YachtCharterSection';
 import { DetailModal } from './components/ui/DetailModal';
 import { CartProvider } from './context/CartContext';
 import { getProductBySlug } from './data/marketCatalog';
+import { CartPage } from './pages/CartPage';
 import { MarketPage } from './pages/MarketPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { MarketCategory, ModalTopic } from './types/yachting';
@@ -29,10 +30,14 @@ const TRACKED_SECTIONS = [
 type RouteState =
   | { view: 'home' }
   | { view: 'market'; category: MarketCategory | 'Tümü' }
-  | { view: 'product'; slug: string };
+  | { view: 'product'; slug: string }
+  | { view: 'cart' };
 
 const parsePathname = (pathname: string): RouteState => {
   const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/cart') {
+    return { view: 'cart' };
+  }
   if (clean === '/market') {
     return { view: 'market', category: 'Tümü' };
   }
@@ -144,6 +149,12 @@ export const App: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
+  const navigateCart = useCallback(() => {
+    window.history.pushState({}, '', '/cart');
+    setRoute({ view: 'cart' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
   const handleSelectInquiryTopic = (service: string, note: string) => {
     setSelectedService(service);
     setPrefillMessage(note);
@@ -159,6 +170,7 @@ export const App: React.FC = () => {
           currentView={route.view}
           onNavigateHome={navigateHome}
           onNavigateMarket={() => navigateMarket('Tümü')}
+          onNavigateCart={navigateCart}
         />
 
         <main>
@@ -192,6 +204,7 @@ export const App: React.FC = () => {
               key={route.category}
               initialCategory={route.category}
               onNavigateHome={navigateHome}
+              onNavigateCart={navigateCart}
               onSelectProduct={navigateProduct}
             />
           )}
@@ -201,6 +214,14 @@ export const App: React.FC = () => {
               product={activeProduct}
               onNavigateHome={navigateHome}
               onNavigateMarket={navigateMarket}
+              onSelectProduct={navigateProduct}
+            />
+          )}
+
+          {route.view === 'cart' && (
+            <CartPage
+              onNavigateHome={navigateHome}
+              onNavigateMarket={() => navigateMarket('Tümü')}
               onSelectProduct={navigateProduct}
             />
           )}
@@ -214,7 +235,7 @@ export const App: React.FC = () => {
           onInquire={handleSelectInquiryTopic}
         />
 
-        <CartToast />
+        {route.view !== 'cart' && <CartToast onNavigateCart={navigateCart} />}
       </div>
     </CartProvider>
   );

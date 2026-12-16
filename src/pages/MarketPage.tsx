@@ -17,6 +17,7 @@ import './MarketPage.css';
 interface MarketPageProps {
   initialCategory?: MarketCategory | 'Tümü';
   onNavigateHome: (sectionId?: string) => void;
+  onNavigateCart: () => void;
   onSelectProduct: (slug: string) => void;
 }
 
@@ -30,6 +31,7 @@ const SORT_OPTIONS: { value: MarketSortOption; label: string }[] = [
 export const MarketPage: React.FC<MarketPageProps> = ({
   initialCategory = 'Tümü',
   onNavigateHome,
+  onNavigateCart,
   onSelectProduct,
 }) => {
   const { totalItems, subtotal } = useCart();
@@ -145,9 +147,20 @@ export const MarketPage: React.FC<MarketPageProps> = ({
                 ₺{subtotal.toLocaleString('tr-TR')}
               </div>
               <p className="market-hero__cart-note">
-                Seçtiğiniz ürünler sepetinizde güvenle saklanır. Sepet ve sipariş tamamlama
-                ekranı bir sonraki aşamada aktif edilecektir.
+                Seçtiğiniz denizcilik ürünleri sepetinizde güvenle saklanır. Adetleri düzenlemek
+                ve örnek sipariş özetini görmek için sepetinize geçebilirsiniz.
               </p>
+              <a
+                href="/cart"
+                className="btn btn--gold-outline market-hero__cart-btn"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateCart();
+                }}
+              >
+                <span>Sepete Git</span>
+                <ArrowRightIcon size={14} />
+              </a>
               <div className="market-hero__coords">
                 <CompassIcon size={14} />
                 <span>{BRAND_INFO.coordinates} · MARMARİS</span>

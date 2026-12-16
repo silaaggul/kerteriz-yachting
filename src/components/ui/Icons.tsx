@@ -210,3 +210,23 @@ export const MinusIcon: React.FC<IconProps> = ({ size = 14, className }) => (
     <path d="M3 8H13" stroke="currentColor" strokeWidth="1.35" />
   </svg>
 );
+
+export const TrashIcon: React.FC<IconProps> = ({ size = 15, className }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 20 20"
+    fill="none"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M3.5 5.5H16.5" stroke="currentColor" strokeWidth="1.3" />
+    <path d="M7.5 5.5V3.75H12.5V5.5" stroke="currentColor" strokeWidth="1.3" />
+    <path
+      d="M5.25 5.5L6 16.5H14L14.75 5.5"
+      stroke="currentColor"
+      strokeWidth="1.3"
+    />
+    <path d="M8.5 8.5V13.75M11.5 8.5V13.75" stroke="currentColor" strokeWidth="1.2" />
+  </svg>
+);

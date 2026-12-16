@@ -7,9 +7,10 @@ import './Navbar.css';
 
 interface NavbarProps {
   activeSection: string;
-  currentView: 'home' | 'market' | 'product';
+  currentView: 'home' | 'market' | 'product' | 'cart';
   onNavigateHome: (sectionId?: string) => void;
   onNavigateMarket: () => void;
+  onNavigateCart: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -17,6 +18,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   currentView,
   onNavigateHome,
   onNavigateMarket,
+  onNavigateCart,
 }) => {
   const { totalItems } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -97,7 +99,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 const isActive =
                   currentView === 'home'
                     ? activeSection === sectionId
-                    : item.id === 'market';
+                    : currentView === 'market' || currentView === 'product'
+                      ? item.id === 'market'
+                      : false;
                 const targetHref = item.id === 'market' ? '/market' : `/${item.href}`;
 
                 return (
@@ -116,19 +120,20 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           <div className="site-header__actions">
-            <button
-              type="button"
-              className="site-header__cart-indicator"
-              onClick={() => {
+            <a
+              href="/cart"
+              className={`site-header__cart-indicator ${currentView === 'cart' ? 'is-active' : ''}`}
+              onClick={(e) => {
+                e.preventDefault();
                 closeMobile();
-                onNavigateMarket();
+                onNavigateCart();
               }}
-              aria-label={`Marine Market — Sepette ${totalItems} ürün`}
-              title={`Sepette ${totalItems} ürün`}
+              aria-label={`Sepet — ${totalItems} ürün`}
+              title={`Sepetiniz (${totalItems} ürün)`}
             >
               <ShoppingBagIcon size={16} />
               <span className="site-header__cart-count">{totalItems}</span>
-            </button>
+            </a>
 
             <a
               href="/#yat-kiralama"

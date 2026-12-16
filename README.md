@@ -5,7 +5,7 @@
 [![React](https://img.shields.io/badge/React-19-0B192C?style=flat-square&logo=react&logoColor=B8965A)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-0B192C?style=flat-square&logo=typescript&logoColor=B8965A)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-6-0B192C?style=flat-square&logo=vite&logoColor=B8965A)](https://vite.dev/)
-[![Status](https://img.shields.io/badge/Phase-2%20Completed-B8965A?style=flat-square)](https://github.com/silaaggul/kerteriz-yachting)
+[![Status](https://img.shields.io/badge/Phase-3%20Completed-B8965A?style=flat-square)](https://github.com/silaaggul/kerteriz-yachting)
 
 > *In Turkish seamanship, **Kerteriz** means compass bearing — taking an exact navigational fix to chart a safe and true course.*
 
@@ -65,6 +65,17 @@ The project is intentionally lean, fast, and maintainable with zero unnecessary 
   - Persistent cart state (`addItem`, `removeItem`, `updateQuantity`, `clearCart`, `totalItems`, `subtotal`, `getItemQuantity`) backed by `localStorage`.
   - Real-time navbar cart counter and non-intrusive toast confirmation banner, cleanly architected for the upcoming Phase 3 full cart & checkout UI.
 
+### Phase 3 — Shopping Cart Page & Demo Order Flow
+- **Dedicated Shopping Cart Page (`/cart`):**
+  - Accessible directly from the navbar cart indicator, Marine Market summary panel, and add-to-cart toast notifications.
+  - Displays cart items with product thumbnails, category tags, SKU codes, unit prices, per-line subtotals, interactive **quantity steppers** (`−` / `+`), individual **remove item** controls, and a **Clear Cart** action.
+  - Refined **empty cart state** with direct navigation back to the Marine Market or Homepage.
+  - Full **`localStorage` persistence** across page reloads.
+- **Order Summary & Demo Checkout Experience:**
+  - Sticky order summary displaying total item count, subtotal, sample shipping/marina delivery calculation (free insured shipping threshold over `₺15.000`), and grand total.
+  - Validated demo checkout form (*Full Name, Email, Phone, Delivery / Marina Address*) with clear Turkish field-level validation.
+  - Upon completion, generates a sample order reference number (`KRZ-YYYY-XXXX`), clears the cart, and presents an editorial **Demo Order Confirmation** view with a transparent notice that no real payment or backend submission occurs.
+
 ---
 
 ## Project Structure
@@ -100,7 +111,9 @@ kerteriz-yachting/
     │   ├── MarketPage.tsx           # Full Marine Market catalog with search/filter/sort
     │   ├── MarketPage.css
     │   ├── ProductDetailPage.tsx    # Individual product detail & related items view
-    │   └── ProductDetailPage.css
+    │   ├── ProductDetailPage.css
+    │   ├── CartPage.tsx             # Shopping cart, order summary & demo confirmation
+    │   └── CartPage.css
     └── components/
         ├── layout/
         │   ├── Navbar.tsx / .css    # Sticky header, cart badge & mobile drawer
@@ -164,7 +177,7 @@ npm run preview
 
 - [x] **Phase 1 — Homepage & Brand Design System:** Full luxury homepage, editorial typography, custom SVG brand mark, charter fleet showcase, services, Marmaris destination narrative, and concierge inquiry form.
 - [x] **Phase 2 — Marine Market & Product Detail Pages:** Complete 5-category Marine Market catalog, live search, category filtering, price/name sorting, dedicated product detail pages with quantity selection and related products, plus persistent `CartContext` state management.
-- [ ] **Phase 3 — Shopping Cart Experience & Order Flow:** Dedicated cart drawer/page, item quantity management, order summary, and marina delivery / inquiry checkout workflow built directly on top of `CartContext`.
+- [x] **Phase 3 — Shopping Cart Experience & Order Flow:** Dedicated `/cart` page with quantity controls, item removal, clear cart, empty state, sticky order summary with sample shipping logic, validated demo checkout form, and sample order confirmation screen backed by `CartContext` and `localStorage`.
 
 ---
 

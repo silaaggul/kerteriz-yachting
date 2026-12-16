@@ -106,9 +106,11 @@
     color var(--duration-fast) var(--ease-luxury);
 }
 
-.site-header__cart-indicator:hover {
+.site-header__cart-indicator:hover,
+.site-header__cart-indicator.is-active {
   border-color: var(--gold-400);
   color: var(--gold-400);
+  background-color: rgba(184, 150, 90, 0.12);
 }
 
 .site-header__cart-count {

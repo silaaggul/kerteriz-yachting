@@ -1,12 +1,16 @@
 import React from 'react';
 import { useCart } from '../../context/CartContext';
-import { CheckIcon, CloseIcon } from '../ui/Icons';
+import { ArrowRightIcon, CheckIcon, CloseIcon } from '../ui/Icons';
 import './CartToast.css';
+
+interface CartToastProps {
+  onNavigateCart: () => void;
+}
 
 const formatCurrency = (amount: number): string =>
   `₺${amount.toLocaleString('tr-TR')}`;
 
-export const CartToast: React.FC = () => {
+export const CartToast: React.FC<CartToastProps> = ({ onNavigateCart }) => {
   const { lastAdded, totalItems, subtotal, dismissNotification } = useCart();
 
   if (!lastAdded) return null;
@@ -22,6 +26,18 @@ export const CartToast: React.FC = () => {
         <span className="cart-toast__summary">
           Sepette toplam {totalItems} ürün · Ara toplam: {formatCurrency(subtotal)}
         </span>
+        <a
+          href="/cart"
+          className="cart-toast__link"
+          onClick={(e) => {
+            e.preventDefault();
+            dismissNotification();
+            onNavigateCart();
+          }}
+        >
+          <span>Sepeti Görüntüle</span>
+          <ArrowRightIcon size={12} />
+        </a>
       </div>
       <button
         type="button"

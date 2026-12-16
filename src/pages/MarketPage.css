@@ -113,6 +113,13 @@
   color: var(--text-on-dark-muted);
 }
 
+.market-hero__cart-btn {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 0.72rem 1rem;
+  font-size: 0.7rem;
+}
+
 .market-hero__coords {
   margin-top: 1.1rem;
   padding-top: 0.9rem;
