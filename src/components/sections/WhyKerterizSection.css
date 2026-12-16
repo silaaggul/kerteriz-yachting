@@ -1,0 +1,80 @@
+.why-section {
+  padding-block: var(--section-space);
+  background-color: var(--ivory-50);
+  border-bottom: 1px solid var(--line-light);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line-light-strong);
+  border-left: 1px solid var(--line-light);
+}
+
+.why-card {
+  padding: 2.15rem 1.85rem;
+  border-right: 1px solid var(--line-light);
+  border-bottom: 1px solid var(--line-light);
+  background-color: var(--ivory-50);
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--duration-base) var(--ease-luxury);
+}
+
+.why-card:hover {
+  background-color: var(--ivory-100);
+}
+
+.why-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line-light);
+}
+
+.why-card__roman {
+  font-size: 1.85rem;
+  color: var(--navy-900);
+  line-height: 1;
+}
+
+.why-card__bearing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--gold-600);
+}
+
+.why-card__title {
+  margin-top: 1.5rem;
+  font-size: 1.52rem;
+  line-height: 1.22;
+  color: var(--ink-950);
+}
+
+.why-card__desc {
+  margin-top: 0.85rem;
+  font-size: 0.89rem;
+  line-height: 1.74;
+  color: var(--ink-600);
+}
+
+@media (max-width: 1080px) {
+  .why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-card {
+    padding: 1.65rem 1.4rem;
+  }
+}
